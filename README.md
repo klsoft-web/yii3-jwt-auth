@@ -1,11 +1,11 @@
-# YII3-JWT-AUTH
+# Yii3 JWT Authentication
 
- The package provides a [Yii 3](https://yii3.yiiframework.com) authentication method based on a JWT token.
+ The package provides a [Yii3](https://yii3.yiiframework.com) authentication method based on a JWT token.
  
  See also:
 
- -  [YII3-KEYCLOAK-AUTHZ](https://github.com/klsoft-web/yii3-keycloak-authz) - The package provides Keycloak authorization for the web service APIs of [Yii 3](https://yii3.yiiframework.com)
- -  [KEYCLOAK-CLIENT](https://github.com/klsoft-web/keycloak-client) - A PHP library that can be used to secure web applications with Keycloak
+ -  [Yii3 Keycloak authorization](https://github.com/klsoft-web/yii3-keycloak-authz) - The package provides Keycloak authorization for the web service APIs of [Yii 3](https://yii3.yiiframework.com)
+ -  [Keycloak client](https://github.com/klsoft-web/keycloak-client) - A PHP library that can be used to secure web applications with Keycloak
 
 ## Requirement
 
@@ -67,6 +67,42 @@ final class JwksRepository implements JwksRepositoryInterface
     }
 }
 ```
+
+The required fields of the JWKS structure are listed below:
+```json
+{
+    "keys": [
+        {
+            "kty": "RSA",
+            "alg": "value",
+            "n": "value",
+            "e": "value"
+        },
+        {
+            "kty": "EC",
+            "alg": "value",
+            "crv": "value",
+            "x": "value",
+            "y": "value"
+        },
+        {
+            "kty": "oct",
+            "alg": "value",
+            "k": "value"
+        }
+    ]
+}
+```
+
+The following table shows the supported algorithms for each kty value.
+
+| kty |Supported algorithms  |
+|--|--|
+| RSA |RS256, RS384, RS512  |
+| EC |ES256, ES256K, ES384  |
+| oct |HS256, HS384, HS512  |
+
+You can retrieve RSA algorithm data using the JWKS URI. However, your application must provide data for other algorithms.
 
 ### 2. Add the JWKS  URL to param.php
 
