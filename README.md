@@ -4,7 +4,7 @@
  
  See also:
 
- -  [Yii3 Keycloak authorization](https://github.com/klsoft-web/yii3-keycloak-authz) - The package provides Keycloak authorization for the web service APIs of [Yii 3](https://yii3.yiiframework.com)
+ -  [Yii3 Keycloak authorization](https://github.com/klsoft-web/yii3-keycloak-authz) - The package provides Keycloak authorization for the web service APIs of [Yii3](https://yii3.yiiframework.com)
  -  [Keycloak client](https://github.com/klsoft-web/keycloak-client) - A PHP library that can be used to secure web applications with Keycloak
 
 ## Requirement
